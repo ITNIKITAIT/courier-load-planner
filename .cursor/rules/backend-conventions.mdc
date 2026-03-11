@@ -1,0 +1,36 @@
+---
+description: Backend (NestJS) API and validation conventions
+globs: backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend Conventions
+
+## Stack & Storage
+
+- Node.js with **NestJS**. In-memory storage is acceptable; keep storage behind a service (e.g. `InMemoryStorageService`) for clarity.
+
+## Required Endpoints
+
+- `GET /couriers` — list couriers
+- `POST /couriers` — body: `{ name, hourlyLimit }`
+- `POST /orders` — body: `date`, `scheduledHour`, `workUnits`, `courierId` (optional, null = unassigned)
+- `PATCH /orders/:id/assign` — body: `{ courierId: string | null }`
+- `GET /day-view?date=YYYY-MM-DD` — returns `{ date, slots, couriers (with loadBySlot), unassignedOrders }`
+
+## Validation
+
+- `scheduledHour` ∈ [10, 17]
+- `workUnits` > 0
+- `courierId` must exist in storage or be null
+- Use DTOs and class-validator (or equivalent) for request validation.
+
+## Day View Logic
+
+- Slots = [10, 11, 12, 13, 14, 15, 16, 17].
+- For each courier and hour: `load = sum(workUnits)` of orders for that courier and hour; `overload = max(0, load - courier.hourlyLimit)`.
+- Unassigned orders = orders for that date with `courierId === null`.
+
+## Style
+
+- TypeScript. Keep controllers thin; business logic in services. One module per domain (couriers, orders, day-view).

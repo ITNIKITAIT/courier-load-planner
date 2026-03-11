@@ -1,0 +1,26 @@
+---
+description: Project-wide standards and assignment requirements for Courier Load Planner
+alwaysApply: true
+---
+
+# Courier Load Planner — Project Standards
+
+## Assignment Requirements (Must Have)
+
+- **Load calculation**: Per courier, per hour: `load(c,h) = sum(workUnits)`; overload = `max(0, load - hourlyLimit)`. Limit is per hour, not per day.
+- **Day view**: Working hours 10:00–17:00 (slots 10–17). Board = couriers × slots; overload indicator per cell; unassigned orders list; date selector; Add Courier / Add Order; cell click → order details.
+- **Assign / Reassign**: "Move to" must include any courier and "Unassigned". Support PATCH assign and unassign.
+- **UX**: Loading and error states everywhere relevant. README with run instructions.
+
+## Code Principles
+
+- **SOLID & KISS**: Prefer simple, focused modules. No overengineering.
+- **Production-oriented**: Assume production context; clean up unused code.
+- **Structure**: Respect existing folder structure, naming, and patterns (backend modules, frontend features).
+- **No inline styles/scripts in HTML**: Use separate CSS/JS files and import them.
+- **Clean code**: Readable, well-structured; one concern per file/component where practical.
+
+## Data Model (Reference)
+
+- **Courier**: `id`, `name`, `hourlyLimit` (number).
+- **Order**: `id`, `date` (YYYY-MM-DD), `scheduledHour` (10–17), `workUnits` (>0), `courierId` (string | null). Unassigned when `courierId === null`.

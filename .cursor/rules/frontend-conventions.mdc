@@ -1,0 +1,34 @@
+---
+description: Frontend (React) day view and feature structure
+globs: frontend/**/*.ts, frontend/**/*.tsx
+alwaysApply: false
+---
+
+# Frontend Conventions
+
+## Stack
+
+- **React** (or Next.js). Use TypeScript. Vite is acceptable for tooling.
+
+## Day View Dashboard
+
+- **Date selector** — controls which day is shown; query `GET /day-view?date=...`.
+- **Add Courier** / **Add Order** — modals; forms with proper validation (e.g. Zod + react-hook-form).
+- **Board**: Rows = couriers, columns = slots 10–17. Each cell shows load and **overload indicator** when `overload > 0`.
+- **Unassigned orders list** — visible on the same screen; allow assign/reassign from there or from cell detail.
+- **Cell click** — opens order details (e.g. modal) for that courier × hour; show orders and "Move to" (courier or Unassigned).
+
+## Assign / Reassign
+
+- "Move to" dropdown: all couriers + "Unassigned". Call `PATCH /orders/:id/assign` with chosen `courierId` or `null`.
+
+## Structure
+
+- **Feature-based**: `features/couriers`, `features/orders`, `features/day-view` — each with `ui/`, `model/`, `actions/` (or similar). Shared components in `shared/`.
+- **No inline styles/scripts in HTML**: Use CSS modules, Tailwind, or separate style files; keep JS in TS/TSX.
+
+## UX
+
+- **Loading states** for day-view fetch, courier list, and mutations (add courier, add order, assign).
+- **Error states** (toasts or inline) for failed API calls and validation errors.
+- Keep components small; extract hooks for data fetching and form logic.
